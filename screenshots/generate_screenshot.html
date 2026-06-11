@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: #1a1a2e; 
+            width: 1280px; 
+            height: 720px; 
+            overflow: hidden;
+            color: #e0e0e0;
+        }
+        .dashboard {
+            padding: 24px;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            grid-template-rows: auto auto 1fr;
+            gap: 16px;
+            height: 100%;
+        }
+        .header {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #2a2a4a;
+        }
+        .header h1 { font-size: 20px; color: #fff; }
+        .header h1 span { color: #3b82f6; }
+        .header .meta { font-size: 12px; color: #888; }
+        .kpi-card {
+            background: #16213e;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #2a2a4a;
+        }
+        .kpi-card .label { font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+        .kpi-card .value { font-size: 28px; font-weight: 700; color: #fff; margin: 8px 0 4px; }
+        .kpi-card .delta { font-size: 12px; }
+        .kpi-card .delta.up { color: #10b981; }
+        .kpi-card .delta.down { color: #ef4444; }
+        .chart-area {
+            grid-column: 1 / 4;
+            background: #16213e;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #2a2a4a;
+            position: relative;
+        }
+        .chart-area h3 { font-size: 14px; color: #ccc; margin-bottom: 16px; }
+        .chart-svg { width: 100%; height: calc(100% - 36px); }
+        .side-panel {
+            grid-column: 4;
+            background: #16213e;
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #2a2a4a;
+            overflow: hidden;
+        }
+        .side-panel h3 { font-size: 14px; color: #ccc; margin-bottom: 12px; }
+        .product-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #2a2a4a;
+            font-size: 12px;
+        }
+        .product-row .name { color: #ddd; }
+        .product-row .amount { color: #3b82f6; font-weight: 600; }
+        .bar-fill {
+            height: 4px;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            border-radius: 2px;
+            margin-top: 4px;
+        }
+        .filters {
+            grid-column: 1 / -1;
+            display: flex;
+            gap: 8px;
+        }
+        .filter-chip {
+            background: #16213e;
+            border: 1px solid #3b82f6;
+            border-radius: 6px;
+            padding: 6px 14px;
+            font-size: 11px;
+            color: #3b82f6;
+        }
+        .filter-chip.active { background: #3b82f6; color: #fff; }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <div class="header">
+            <h1>📈 <span>SmartSales</span> — Sales Intelligence Dashboard</h1>
+            <div class="meta">Last refreshed: 11 Jun 2026, 18:45 IST &nbsp;|&nbsp; ⟳ Auto-refresh: 15 min</div>
+        </div>
+
+        <div class="filters">
+            <span class="filter-chip active">All Regions</span>
+            <span class="filter-chip">Electronics</span>
+            <span class="filter-chip">Q2 2026</span>
+            <span class="filter-chip">Online Channel</span>
+        </div>
+
+        <div class="kpi-card">
+            <div class="label">Total Revenue</div>
+            <div class="value">₹4.21Cr</div>
+            <div class="delta up">▲ 18.3% vs last quarter</div>
+        </div>
+        <div class="kpi-card">
+            <div class="label">Units Sold</div>
+            <div class="value">15,247</div>
+            <div class="delta up">▲ 12.7% MoM</div>
+        </div>
+        <div class="kpi-card">
+            <div class="label">Avg Order Value</div>
+            <div class="value">₹2,761</div>
+            <div class="delta up">▲ 5.2% MoM</div>
+        </div>
+        <div class="kpi-card">
+            <div class="label">Profit Margin</div>
+            <div class="value">34.8%</div>
+            <div class="delta down">▼ 1.2% vs target</div>
+        </div>
+
+        <div class="chart-area">
+            <h3>Monthly Revenue Trend (2024–2026)</h3>
+            <svg class="chart-svg" viewBox="0 0 700 200">
+                <!-- Grid lines -->
+                <line x1="40" y1="20" x2="40" y2="180" stroke="#2a2a4a" stroke-width="0.5"/>
+                <line x1="40" y1="180" x2="680" y2="180" stroke="#2a2a4a" stroke-width="0.5"/>
+                <line x1="40" y1="140" x2="680" y2="140" stroke="#2a2a4a" stroke-width="0.5" stroke-dasharray="4"/>
+                <line x1="40" y1="100" x2="680" y2="100" stroke="#2a2a4a" stroke-width="0.5" stroke-dasharray="4"/>
+                <line x1="40" y1="60" x2="680" y2="60" stroke="#2a2a4a" stroke-width="0.5" stroke-dasharray="4"/>
+                
+                <!-- Area fill -->
+                <path d="M40,160 L90,145 L140,150 L190,130 L240,120 L290,105 L340,95 L390,85 L440,70 L490,75 L540,60 L590,50 L640,40 L680,35 L680,180 L40,180 Z" 
+                      fill="url(#gradient)" opacity="0.3"/>
+                
+                <!-- Revenue line -->
+                <polyline points="40,160 90,145 140,150 190,130 240,120 290,105 340,95 390,85 440,70 490,75 540,60 590,50 640,40 680,35" 
+                          fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                
+                <!-- Previous year line -->
+                <polyline points="40,170 90,165 140,168 190,155 240,148 290,140 340,135 390,125 440,118 490,120 540,110 590,105 640,95 680,90" 
+                          fill="none" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5,3" stroke-linecap="round"/>
+                
+                <!-- Data points -->
+                <circle cx="540" cy="60" r="4" fill="#3b82f6"/>
+                <circle cx="590" cy="50" r="4" fill="#3b82f6"/>
+                <circle cx="640" cy="40" r="4" fill="#3b82f6"/>
+                <circle cx="680" cy="35" r="5" fill="#3b82f6" stroke="#fff" stroke-width="2"/>
+                
+                <!-- Labels -->
+                <text x="60" y="195" fill="#666" font-size="9">Jan</text>
+                <text x="180" y="195" fill="#666" font-size="9">Apr</text>
+                <text x="310" y="195" fill="#666" font-size="9">Jul</text>
+                <text x="430" y="195" fill="#666" font-size="9">Oct</text>
+                <text x="560" y="195" fill="#666" font-size="9">Jan</text>
+                <text x="650" y="195" fill="#666" font-size="9">May</text>
+                
+                <!-- Legend -->
+                <line x1="500" y1="15" x2="520" y2="15" stroke="#3b82f6" stroke-width="2"/>
+                <text x="525" y="18" fill="#aaa" font-size="9">2025-26</text>
+                <line x1="590" y1="15" x2="610" y2="15" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="4"/>
+                <text x="615" y="18" fill="#aaa" font-size="9">2024-25</text>
+                
+                <defs>
+                    <linearGradient id="gradient" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.4"/>
+                        <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+
+        <div class="side-panel">
+            <h3>🏆 Top Products (Revenue)</h3>
+            <div class="product-row">
+                <span class="name">Laptop Pro 15</span>
+                <span class="amount">₹38.2L</span>
+            </div>
+            <div class="bar-fill" style="width: 100%"></div>
+            <div class="product-row">
+                <span class="name">4K Monitor</span>
+                <span class="amount">₹24.7L</span>
+            </div>
+            <div class="bar-fill" style="width: 65%"></div>
+            <div class="product-row">
+                <span class="name">Cloud Suite Annual</span>
+                <span class="amount">₹21.1L</span>
+            </div>
+            <div class="bar-fill" style="width: 55%"></div>
+            <div class="product-row">
+                <span class="name">Noise-Cancel Headphones</span>
+                <span class="amount">₹18.9L</span>
+            </div>
+            <div class="bar-fill" style="width: 49%"></div>
+            <div class="product-row">
+                <span class="name">Ergonomic Chair</span>
+                <span class="amount">₹15.3L</span>
+            </div>
+            <div class="bar-fill" style="width: 40%"></div>
+            <div class="product-row">
+                <span class="name">Security Pro License</span>
+                <span class="amount">₹12.8L</span>
+            </div>
+            <div class="bar-fill" style="width: 34%"></div>
+        </div>
+    </div>
+</body>
+</html>
